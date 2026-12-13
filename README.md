@@ -8,7 +8,7 @@ ChainZViewHub e uma aplicacao desktop para Windows (C# WPF + Microsoft Edge WebV
 
 - 2 a 10 contas isoladas em simultaneo:** Alterna o numero de contas ligadas em tempo real sem perder cookies nem iniciar sessao novamente.
 - Modo Foco sem pausas: Amplia qualquer conta mantendo as restantes ativas na faixa lateral.
-- Favoritos + Visao de Moderador:** Guarda canais favoritos, marca canais com moderacao (MOD) e escolhe entre NORMAL, MOD C1 ou MOD TODAS.
+- Favoritos + Visao de Moderador: Guarda canais favoritos, marca canais com moderacao (MOD) e escolhe entre NORMAL, MOD C1 ou MOD TODAS.
 - Piloto Automatico: ECO 160P, WATCHDOG anti-erro (#1000-#5000 e freeze), AUTO-BAU, LIMPAR UI nas Contas 2-10 e atalho DROPS.
 - Radar LIVE e Auto-Swap: Destaca favoritos em direto via API Twitch Helix com troca automatica se o canal ficar offline.
 - Presets, System Tray e Extensoes: Workspaces num clique, minimizacao para a bandeja do sistema e suporte a extensoes (7TV, BetterTTV, FrankerFaceZ).
