@@ -1,0 +1,11 @@
+bin/
+obj/
+publish-dist/
+Installer/
+Output/
+.vs/
+*.user
+*.suo
+.env
+Thumbs.db
+Desktop.ini

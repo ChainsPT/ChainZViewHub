@@ -1,0 +1,112 @@
+﻿<Window x:Class="ChainZViewHub.Controls.ExtensionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Extensoes WebView2 - ChainZViewHub"
+        Width="560"
+        Height="520"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="#05080D"
+        Foreground="#E6F7FF"
+        Loaded="Window_Loaded">
+
+    <Border Background="#070E18" BorderBrush="#00E5FF" BorderThickness="1.5" CornerRadius="3" Padding="18">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                <Button DockPanel.Dock="Right"
+                        Content="X"
+                        Width="26"
+                        Height="24"
+                        Style="{StaticResource TronButtonStyle}"
+                        Click="CloseBtn_Click" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="#00E5FF" Margin="0,0,8,0" />
+                    <TextBlock Text="EXTENSOES  //  7TV  •  BETTERTTV  •  FFZ"
+                               FontFamily="Consolas"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="#00E5FF" />
+                </StackPanel>
+            </DockPanel>
+
+            <TextBlock Grid.Row="1"
+                       Text="Coloca extensoes descompactadas (com manifest.json) na pasta Extensions do ChainZViewHub e clica em SINCRONIZAR AGORA. As alteracoes aplicam-se a todas as contas ligadas."
+                       TextWrapping="Wrap"
+                       FontSize="11"
+                       Foreground="#8CB4C9"
+                       Margin="0,0,0,10" />
+
+            <TextBlock Grid.Row="2"
+                       Text="EXTENSOES INSTALADAS NOS PERFIS:"
+                       FontFamily="Consolas"
+                       FontSize="10"
+                       FontWeight="Bold"
+                       Foreground="#00E5FF"
+                       Margin="0,0,0,5" />
+
+            <Border Grid.Row="3" Background="#050A12" BorderBrush="#173C52" BorderThickness="1" CornerRadius="2" Padding="6" Margin="0,0,0,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="InstalledPanel" />
+                </ScrollViewer>
+            </Border>
+
+            <TextBlock Grid.Row="4"
+                       Text="DETETADAS NA PASTA LOCAL (Extensions):"
+                       FontFamily="Consolas"
+                       FontSize="10"
+                       FontWeight="Bold"
+                       Foreground="#FF9100"
+                       Margin="0,0,0,5" />
+
+            <Border Grid.Row="5" Background="#050A12" BorderBrush="#173C52" BorderThickness="1" CornerRadius="2" Padding="6" Margin="0,0,0,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="DiscoveredPanel" />
+                </ScrollViewer>
+            </Border>
+
+            <TextBlock x:Name="FeedbackText"
+                       Grid.Row="6"
+                       FontFamily="Consolas"
+                       FontSize="11"
+                       Foreground="#FF9100"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10" />
+
+            <DockPanel Grid.Row="7">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Button Content="PASTA EXTENSOES"
+                            Style="{StaticResource TronButtonStyle}"
+                            Margin="0,0,6,0"
+                            Click="OpenExtFolder_Click" />
+                    <Button Content="PASTA DO EDGE"
+                            Style="{StaticResource TronButtonStyle}"
+                            ToolTip="Abre a pasta de extensoes do Microsoft Edge para copiar 7TV/BetterTTV"
+                            Click="OpenEdgeFolder_Click" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="SyncBtn"
+                            Content="SINCRONIZAR AGORA"
+                            Style="{StaticResource TronPrimaryButtonStyle}"
+                            Margin="0,0,8,0"
+                            Click="SyncBtn_Click" />
+                    <Button Content="FECHAR"
+                            Style="{StaticResource TronButtonStyle}"
+                            Click="CloseBtn_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>

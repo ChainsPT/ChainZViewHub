@@ -1,0 +1,100 @@
+﻿<UserControl x:Class="ChainZViewHub.Controls.AccountTile"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             Margin="3">
+    <Border x:Name="TileFrame"
+            Background="#070E17"
+            BorderBrush="#173C52"
+            BorderThickness="1"
+            CornerRadius="3">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="1" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Cabecalho compacto TRON -->
+            <Grid Grid.Row="0" Background="#0A1421">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="76" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="7,0,5,0">
+                    <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#FF9100" Margin="0,0,5,0" />
+                    <TextBlock x:Name="SlotIndexText"
+                               Text="01"
+                               FontFamily="Consolas"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#00E5FF"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <TextBox x:Name="NameBox"
+                         Grid.Column="1"
+                         Height="22"
+                         Margin="0,0,4,0"
+                         FontSize="11"
+                         FontWeight="SemiBold"
+                         Style="{StaticResource TronTextBoxStyle}"
+                         ToolTip="Nome da conta (editavel)"
+                         LostFocus="NameBox_LostFocus"
+                         KeyDown="NameBox_KeyDown" />
+
+                <TextBox x:Name="UrlBox"
+                         Grid.Column="2"
+                         Height="22"
+                         Margin="0,0,2,0"
+                         FontSize="11"
+                         Style="{StaticResource TronTextBoxStyle}"
+                         ToolTip="Nome do canal ou URL (pressiona Enter)"
+                         KeyDown="UrlBox_KeyDown" />
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,5,0">
+                    <Button x:Name="ModBtn"
+                            Content="MOD"
+                            Style="{StaticResource TronTileButtonStyle}"
+                            ToolTip="Alternar entre Visao Moderador e Visao Normal neste canal"
+                            Click="ModBtn_Click" />
+
+                    <Button x:Name="FocusBtn"
+                            Content="FOCO"
+                            Style="{StaticResource TronTileButtonStyle}"
+                            ToolTip="Ampliar esta conta para o palco principal sem pausar as outras"
+                            Click="FocusBtn_Click" />
+
+                    <Button x:Name="ReloadBtn"
+                            Content="REC"
+                            Style="{StaticResource TronTileButtonStyle}"
+                            ToolTip="Recarregar stream"
+                            Click="ReloadBtn_Click" />
+
+                    <Button x:Name="MuteBtn"
+                            Content="MUDO"
+                            Width="42"
+                            Style="{StaticResource TronTileButtonStyle}"
+                            ToolTip="Alternar som desta conta"
+                            Click="MuteBtn_Click" />
+
+                    <Button x:Name="ClearBtn"
+                            Content="CLR"
+                            Style="{StaticResource TronTileButtonStyle}"
+                            Foreground="#FF9AB0"
+                            ToolTip="Limpar sessao e cookies desta conta para trocar de login"
+                            Click="ClearBtn_Click" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Linha divisoria neon -->
+            <Rectangle Grid.Row="1" Fill="#12384D" />
+
+            <!-- Instancia WebView2 isolada -->
+            <wv2:WebView2 x:Name="Browser" Grid.Row="2" />
+        </Grid>
+    </Border>
+</UserControl>

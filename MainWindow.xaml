@@ -1,0 +1,384 @@
+﻿<Window x:Class="ChainZViewHub.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
+        Title="ChainZViewHub"
+        Icon="pack://application:,,,/Assets/chainz.ico"
+        Width="1480"
+        Height="920"
+        MinWidth="1060"
+        MinHeight="640"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#05080D"
+        Foreground="#E6F7FF"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        StateChanged="Window_StateChanged">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="36"
+                      CornerRadius="0"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="RootFrame"
+            Background="#05080D"
+            BorderBrush="#19556E"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="1" />
+                <RowDefinition Height="44" />
+                <RowDefinition Height="34" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="32" />
+                <RowDefinition Height="1" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="1" />
+                <RowDefinition Height="26" />
+            </Grid.RowDefinitions>
+
+            <!-- Icone da Bandeja do Sistema (System Tray) -->
+            <tb:TaskbarIcon x:Name="TrayIcon"
+                            IconSource="pack://application:,,,/Assets/chainz.ico"
+                            ToolTipText="ChainZViewHub — The Grid (Duplo clique para abrir)"
+                            MenuActivation="RightClick"
+                            TrayMouseDoubleClick="TrayIcon_DoubleClick">
+                <tb:TaskbarIcon.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Mostrar ChainZViewHub" FontWeight="Bold" Click="TrayShow_Click" />
+                        <Separator />
+                        <MenuItem Header="Som: So Conta 1" Click="SoloFirst_Click" />
+                        <MenuItem Header="Mutar Todas as Contas" Click="MuteAll_Click" />
+                        <MenuItem Header="Recarregar Todas as Streams" Click="ReloadAll_Click" />
+                        <Separator />
+                        <MenuItem x:Name="TrayMinToggleItem" Header="[ON] Minimizar para a Bandeja" Click="TrayMinToggle_Click" />
+                        <MenuItem x:Name="TrayCloseToggleItem" Header="[OFF] Fechar [X] para a Bandeja" Click="TrayCloseToggle_Click" />
+                        <Separator />
+                        <MenuItem Header="Sair do ChainZViewHub" Foreground="#FF829B" Click="TrayExit_Click" />
+                    </ContextMenu>
+                </tb:TaskbarIcon.ContextMenu>
+            </tb:TaskbarIcon>
+
+            <!-- Barra de titulo personalizada TRON: Legacy -->
+            <Grid Grid.Row="0" Background="#070E18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Grid Width="18" Height="18" Margin="0,0,9,0">
+                        <Ellipse Stroke="#00E5FF" StrokeThickness="1.8" />
+                        <Ellipse Width="9" Height="9" Stroke="#FF9100" StrokeThickness="1.2" />
+                    </Grid>
+
+                    <TextBlock Text="CHAINZ" FontFamily="Segoe UI" FontSize="13" FontWeight="Bold" Foreground="#E6F7FF" VerticalAlignment="Center" />
+                    <TextBlock Text="VIEWHUB" FontFamily="Segoe UI" FontSize="13" FontWeight="Bold" Foreground="#00E5FF" VerticalAlignment="Center" Margin="1,0,0,0" />
+                    <Rectangle Width="1" Height="12" Fill="#1D4B63" Margin="12,0" />
+                    <TextBlock Text="THE GRID  //  v3.0"
+                               FontFamily="Consolas"
+                               FontSize="10"
+                               Foreground="#5E879E"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource TronCaptionButtonStyle}"
+                            Click="HideToTrayBtn_Click"
+                            ToolTip="Enviar para a Bandeja do Sistema (mantem streams ativas)">
+                        <Path Data="M1,7 H9 V10 H1 Z M5,1 V6 M3,4 L5,6 L7,4"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.2" />
+                    </Button>
+                    <Button Style="{StaticResource TronCaptionButtonStyle}" Click="MinimizeBtn_Click" ToolTip="Minimizar">
+                        <Path Data="M0,4 H10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" />
+                    </Button>
+                    <Button Style="{StaticResource TronCaptionButtonStyle}" Click="MaximizeBtn_Click" ToolTip="Maximizar / Restaurar">
+                        <Path x:Name="MaximizePath" Data="M1,1 H9 V9 H1 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" />
+                    </Button>
+                    <Button Style="{StaticResource TronCloseButtonStyle}" Click="CloseBtn_Click" ToolTip="Fechar">
+                        <Path Data="M1,1 L9,9 M9,1 L1,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Linha neon superior -->
+            <Rectangle Grid.Row="1">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00E5FF" Offset="0" />
+                        <GradientStop Color="#0C455C" Offset="0.45" />
+                        <GradientStop Color="#FF9100" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <!-- Deck 1: URL global + Favoritar + Drops + Audio/Reload -->
+            <Border Grid.Row="2" Background="#09121E" Padding="10,6">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                        <Button x:Name="DropsBtn"
+                                Content="DROPS"
+                                Style="{StaticResource TronButtonStyle}"
+                                BorderBrush="#00E5FF"
+                                Margin="0,0,6,0"
+                                ToolTip="Clique: abrir Inventario de Drops em todas (clica de novo para voltar as streams) | Botao direito: opcoes"
+                                Click="DropsBtn_Click" />
+
+                        <Button Content="SO CONTA 1"
+                                Style="{StaticResource TronButtonStyle}"
+                                Margin="0,0,6,0"
+                                ToolTip="Ativa o som apenas na Conta 1 e silencia as restantes"
+                                Click="SoloFirst_Click" />
+
+                        <Button Content="MUTAR TODAS"
+                                Style="{StaticResource TronButtonStyle}"
+                                Margin="0,0,6,0"
+                                Click="MuteAll_Click" />
+
+                        <Button Content="RECARREGAR"
+                                Style="{StaticResource TronButtonStyle}"
+                                Click="ReloadAll_Click" />
+                    </StackPanel>
+
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="ENVIAR A TODAS"
+                                    Style="{StaticResource TronPrimaryButtonStyle}"
+                                    Margin="6,0,0,0"
+                                    Click="OpenInAll_Click" />
+
+                            <Button x:Name="AddFavModToggleBtn"
+                                    Content="TENHO MOD: OFF"
+                                    Style="{StaticResource TronButtonStyle}"
+                                    Margin="6,0,0,0"
+                                    ToolTip="Ativa antes de clicar + FAV se fores moderador neste canal"
+                                    Click="AddFavModToggleBtn_Click" />
+
+                            <Button Content="+ FAV"
+                                    Style="{StaticResource TronButtonStyle}"
+                                    BorderBrush="#00E5FF"
+                                    Foreground="#00E5FF"
+                                    Margin="4,0,0,0"
+                                    ToolTip="Guardar o canal ou URL acima na barra de favoritos"
+                                    Click="AddFavorite_Click" />
+                        </StackPanel>
+
+                        <TextBox x:Name="GlobalUrlBox"
+                                 Height="30"
+                                 FontSize="12"
+                                 Style="{StaticResource TronTextBoxStyle}"
+                                 ToolTip="Escreve o nome do canal Twitch (ex: canal) ou cola o URL completo e pressiona Enter"
+                                 KeyDown="GlobalUrlBox_KeyDown" />
+                    </DockPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Deck 2: Contas 2-10 + Piloto Automatico + Extensoes + Grelha -->
+            <Border Grid.Row="3" Background="#070E18" BorderBrush="#112A3A" BorderThickness="0,1,0,0" Padding="10,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="EcoBtn"
+                                Content="ECO 160P"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Reduz uso de RAM no WebView2 e define 160p automatico na Twitch"
+                                Click="EcoBtn_Click" />
+
+                        <Button x:Name="WatchdogBtn"
+                                Content="WATCHDOG"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Recarrega automaticamente qualquer conta com erro #1000-#5000 ou stream congelada"
+                                Click="WatchdogBtn_Click" />
+
+                        <Button x:Name="AutoChestBtn"
+                                Content="AUTO-BAU"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Recolhe automaticamente os baus de Pontos de Canal em todas as contas"
+                                Click="AutoChestBtn_Click" />
+
+                        <Button x:Name="CleanUiBtn"
+                                Content="LIMPAR UI"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Oculta barra lateral e chat nas Contas 2-10 para poupar CPU/RAM (Conta 1 fica completa)"
+                                Click="CleanUiBtn_Click" />
+
+                        <Button x:Name="ExtensionsBtn"
+                                Content="EXT"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                BorderBrush="#00E5FF"
+                                Foreground="#00E5FF"
+                                ToolTip="Gerir extensoes WebView2 (7TV, BetterTTV, FrankerFaceZ)"
+                                Click="ExtensionsBtn_Click" />
+
+                        <Rectangle Width="1" Height="16" Fill="#173C52" Margin="6,0" />
+
+                        <StackPanel x:Name="ColumnsBar" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="GRELHA:" FontFamily="Consolas" FontSize="11" Foreground="#6F94AA" VerticalAlignment="Center" Margin="0,0,4,0" />
+                            <Button Content="AUTO" Tag="Auto" Style="{StaticResource TronPillButtonStyle}" Click="ColumnsBtn_Click" />
+                            <Button Content="2" Tag="2" Style="{StaticResource TronPillButtonStyle}" Click="ColumnsBtn_Click" />
+                            <Button Content="3" Tag="3" Style="{StaticResource TronPillButtonStyle}" Click="ColumnsBtn_Click" />
+                            <Button Content="4" Tag="4" Style="{StaticResource TronPillButtonStyle}" Click="ColumnsBtn_Click" />
+                            <Button Content="5" Tag="5" Style="{StaticResource TronPillButtonStyle}" Click="ColumnsBtn_Click" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="AccountCountBar" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="CONTAS (2-10):" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#00E5FF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <Button Content="2" Tag="2" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="3" Tag="3" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="4" Tag="4" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="5" Tag="5" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="6" Tag="6" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="7" Tag="7" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="8" Tag="8" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="9" Tag="9" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                        <Button Content="10" Tag="10" Style="{StaticResource TronPillButtonStyle}" Click="AccountCountBtn_Click" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Deck 3: Radar LIVE + Canais Favoritos + Seletor Visao Moderador / Normal -->
+            <Border Grid.Row="4" Background="#060C15" BorderBrush="#112A3A" BorderThickness="0,1,0,0" Padding="10,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel x:Name="ViewModeBar" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <TextBlock Text="VISTA MOD:" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#FF9100" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <Button Content="NORMAL"
+                                Tag="Normal"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Abrir sempre em Visao Normal em todas as contas"
+                                Click="ViewModeBtn_Click" />
+                        <Button Content="MOD C1"
+                                Tag="ModFirst"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Nos canais com Mod, abre Conta 1 em Visao Moderador e as restantes em Normal"
+                                Click="ViewModeBtn_Click" />
+                        <Button Content="MOD TODAS"
+                                Tag="ModAll"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                ToolTip="Nos canais com Mod, abre Visao Moderador em todas as contas"
+                                Click="ViewModeBtn_Click" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <Button x:Name="RadarBtn"
+                                Content="RADAR: CONFIG"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                Margin="0,0,4,0"
+                                ToolTip="Clique: atualizar estado LIVE (ou configurar API Twitch Helix) | Botao direito: configurar"
+                                Click="RadarBtn_Click" />
+
+                        <Button x:Name="AutoSwapBtn"
+                                Content="AUTO-SWAP"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                Margin="0,0,8,0"
+                                ToolTip="Troca automaticamente para o proximo favorito LIVE se o canal atual ficar offline"
+                                Click="AutoSwapBtn_Click" />
+
+                        <TextBlock Text="FAVORITOS:"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="#00E5FF"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <ScrollViewer x:Name="FavoritesScrollViewer"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Disabled"
+                                  VerticalAlignment="Center"
+                                  PreviewMouseWheel="HorizontalScrollViewer_PreviewMouseWheel">
+                        <ScrollViewer.Resources>
+                            <Style TargetType="ScrollBar" BasedOn="{StaticResource TronThinHorizontalScrollBar}" />
+                        </ScrollViewer.Resources>
+                        <StackPanel x:Name="FavoritesPanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Deck 4: Presets / Workspaces -->
+            <Border Grid.Row="5" Background="#050A12" BorderBrush="#0E2433" BorderThickness="0,1,0,0" Padding="10,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <TextBlock Text="PRESETS:"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="#6F94AA"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0" />
+
+                        <Button Content="+ GUARDAR"
+                                Style="{StaticResource TronPillButtonStyle}"
+                                BorderBrush="#00E5FF"
+                                Foreground="#00E5FF"
+                                Margin="0,0,4,0"
+                                ToolTip="Guardar layout, contas, piloto automatico e canais atuais como um Preset"
+                                Click="SavePresetBtn_Click" />
+                    </StackPanel>
+
+                    <ScrollViewer x:Name="PresetsScrollViewer"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Disabled"
+                                  VerticalAlignment="Center"
+                                  PreviewMouseWheel="HorizontalScrollViewer_PreviewMouseWheel">
+                        <ScrollViewer.Resources>
+                            <Style TargetType="ScrollBar" BasedOn="{StaticResource TronThinHorizontalScrollBar}" />
+                        </ScrollViewer.Resources>
+                        <StackPanel x:Name="PresetsPanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Rectangle Grid.Row="6" Fill="#12384D" />
+
+            <!-- Grelha principal -->
+            <Grid x:Name="AccountsGrid" Grid.Row="7" Margin="4" Background="#05080D" />
+
+            <Rectangle Grid.Row="8" Fill="#12384D" />
+
+            <!-- Barra de telemetria inferior -->
+            <Border Grid.Row="9" Background="#070E18" Padding="10,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="TelemetryAutopilotText"
+                                   Text="BAUS: 0  |  FIX: 0"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   Foreground="#FF9100"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0" />
+
+                        <TextBlock x:Name="TelemetryRamText"
+                                   Text="RAM: -- MB"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   Foreground="#00E5FF"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0" />
+
+                        <Button Content="PASTA PERFIS"
+                                Height="18"
+                                Padding="6,0"
+                                FontSize="10"
+                                Style="{StaticResource TronButtonStyle}"
+                                Click="OpenProfilesFolder_Click" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="7" Height="7" Fill="#00E5FF" Margin="0,0,7,0" />
+                        <TextBlock x:Name="StatusText"
+                                   FontFamily="Consolas"
+                                   FontSize="11"
+                                   Foreground="#7FA4B8"
+                                   Text="A inicializar The Grid..." />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

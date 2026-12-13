@@ -1,0 +1,48 @@
+﻿<Window x:Class="ChainZViewHub.Controls.PresetNameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Guardar Preset"
+        Width="400"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="#05080D"
+        Foreground="#E6F7FF">
+
+    <Border Background="#070E18" BorderBrush="#00E5FF" BorderThickness="1.5" CornerRadius="3" Padding="18">
+        <StackPanel>
+            <TextBlock Text="GUARDAR PRESET  //  WORKSPACE"
+                       FontFamily="Consolas"
+                       FontSize="13"
+                       FontWeight="Bold"
+                       Foreground="#00E5FF"
+                       Margin="0,0,0,10" />
+
+            <TextBlock Text="NOME DO PRESET" FontFamily="Consolas" FontSize="10" Foreground="#8CB4C9" Margin="0,0,0,4" />
+            <TextBox x:Name="NameBox"
+                     Height="30"
+                     FontSize="12"
+                     Style="{StaticResource TronTextBoxStyle}"
+                     Margin="0,0,0,10"
+                     KeyDown="NameBox_KeyDown" />
+
+            <CheckBox x:Name="IncludeUrlsCheck"
+                      IsChecked="True"
+                      Content="Guardar tambem os canais/URLs atuais de cada conta"
+                      Foreground="#E6F7FF"
+                      FontSize="11"
+                      Margin="0,0,0,14" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="CANCELAR"
+                        Style="{StaticResource TronButtonStyle}"
+                        Margin="0,0,8,0"
+                        Click="CancelBtn_Click" />
+                <Button Content="GUARDAR"
+                        Style="{StaticResource TronPrimaryButtonStyle}"
+                        Click="SaveBtn_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
